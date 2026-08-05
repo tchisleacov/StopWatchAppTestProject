@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Element Search / Locator Failures",
+    "matchedStatuses": ["broken"],
+    "traceRegex": ".*NoSuchElementException.*|.*StaleElementReferenceException.*|.*ElementNotFound.*"
+  },
+  {
+    "name": "Assertion Failures",
+    "matchedStatuses": ["failed"],
+    "traceRegex": ".*java.lang.AssertionError.*"
+  },
+  {
+    "name": "Timeout Exceptions",
+    "matchedStatuses": ["broken"],
+    "traceRegex": ".*TimeoutException.*"
+  }
+]

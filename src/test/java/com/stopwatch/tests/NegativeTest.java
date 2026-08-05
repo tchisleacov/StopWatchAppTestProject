@@ -7,6 +7,8 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
+import static com.stopwatch.utils.TimerUtils.waitForSeconds;
+
 public class NegativeTest extends BaseTest {
 
     private MainPage mainPage;
@@ -24,7 +26,7 @@ public class NegativeTest extends BaseTest {
         Assert.assertEquals(mainPage.getTime(), "00:00.00",
                 "Long-press on 00:00.00 should not change the timer value");
         mainPage.tapStartStopWatch();
-        Thread.sleep(1000);
+        waitForSeconds(1);
         Assert.assertNotEquals(mainPage.getTime(), "00:00.00",
                 "After long-press on zero, timer should still respond to regular tap");
     }
@@ -37,11 +39,11 @@ public class NegativeTest extends BaseTest {
             mainPage.tapStartStopWatch();
             Thread.sleep(100);
         }
-        Thread.sleep(1000);
+        waitForSeconds(1);
         String time1 = mainPage.getTime();
         Assert.assertTrue(time1.matches("^\\d{2}:\\d{2}\\.\\d{2}$"),
                 "Timer format should be MM:SS.cc after spam-taps, got: " + time1);
-        Thread.sleep(1000);
+        waitForSeconds(1);
         String time2 = mainPage.getTime();
         boolean stableOrIncreasing = time1.equals(time2) || time1.compareTo(time2) < 0;
         Assert.assertTrue(stableOrIncreasing,
@@ -52,7 +54,7 @@ public class NegativeTest extends BaseTest {
     @Test
     public void backgroundForegroundPreservesRunningState() throws InterruptedException {
         mainPage.tapStartStopWatch();
-        Thread.sleep(2000);
+        waitForSeconds(2);
         String beforeStr = mainPage.getTime();
         Assert.assertTrue(beforeStr.matches("^\\d{2}:\\d{2}\\.\\d{2}$"),
                 "Precondition failed: format broken before background. Got: " + beforeStr);

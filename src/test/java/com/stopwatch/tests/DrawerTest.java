@@ -7,6 +7,9 @@ import org.testng.annotations.Test;
 
 import java.awt.*;
 
+import static com.stopwatch.utils.TimerUtils.waitForMs;
+import static com.stopwatch.utils.TimerUtils.waitForSeconds;
+
 public class DrawerTest extends BaseTest{
 
     private MainPage mainPage;
@@ -27,7 +30,7 @@ public class DrawerTest extends BaseTest{
         mainPage.openDrawer();
         Color before = mainPage.getTileBackgroundColor();
         mainPage.pickBackgroundColor(0);
-        Thread.sleep(300);
+        waitForMs(300);
         Color after = mainPage.getTileBackgroundColor();
         Assert.assertNotEquals(after, before,
                 "Tile background color should change. Was: " + before + ", now: " + after);
@@ -42,7 +45,7 @@ public class DrawerTest extends BaseTest{
         Color before = mainPage.getRootBackgroundColor();
         mainPage.openDrawer()
                 .toggleTheme();
-        Thread.sleep(500);
+        waitForMs(500);
         Color after = mainPage.getRootBackgroundColor();
         Assert.assertNotEquals(after, before,
                 "Theme toggle should change root background color. Was: " + before + ", now: " + after);
@@ -53,7 +56,7 @@ public class DrawerTest extends BaseTest{
         mainPage.openDrawer()
                 .openOverflowMenu()
                 .selectTermsAndConditions();
-        Thread.sleep(1000);
+        waitForSeconds(1);
         String externalPackage = driver.getCurrentPackage();
         Assert.assertNotEquals(externalPackage, "toplab18.app.simpleststopwatch2",
                 "Tapping Terms & Conditions should launch external app. Still in AUT: " + externalPackage);
